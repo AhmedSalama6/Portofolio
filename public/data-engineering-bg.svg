@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" fill="none">
+  <defs>
+    <!-- Subtle architectural dot grid -->
+    <pattern id="dotGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#35D0BA" fill-opacity="0.18" />
+    </pattern>
+
+    <!-- Soft radial mask so edges fade cleanly -->
+    <radialGradient id="fadeMask" cx="55%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
+      <stop offset="70%" stop-color="#FFFFFF" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.08" />
+    </radialGradient>
+
+    <mask id="vignette">
+      <rect width="1440" height="900" fill="url(#fadeMask)" />
+    </mask>
+  </defs>
+
+  <g mask="url(#vignette)">
+    <!-- Subtle coordinate grid -->
+    <rect width="1440" height="900" fill="url(#dotGrid)" opacity="0.45" />
+
+    <!-- Right-side Data Engineering DAG / Medallion Pipeline Schematic -->
+    <g opacity="0.32" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Primary ETL flow curves -->
+      <path
+        d="M 760 150 C 890 150, 910 280, 1040 280 C 1170 280, 1190 410, 1340 410"
+        stroke="#35D0BA"
+        stroke-width="1.25"
+        stroke-dasharray="5 6"
+      />
+      <path
+        d="M 720 330 C 860 330, 900 280, 1040 280"
+        stroke="#35D0BA"
+        stroke-width="1"
+      />
+      <path
+        d="M 740 520 C 880 520, 920 610, 1060 610 C 1190 610, 1220 410, 1340 410"
+        stroke="#8A9BB0"
+        stroke-width="1"
+        stroke-dasharray="4 5"
+      />
+      <path
+        d="M 1040 280 C 1150 280, 1160 610, 1060 610"
+        stroke="#E9B45B"
+        stroke-width="1"
+        stroke-opacity="0.7"
+      />
+      <path
+        d="M 680 710 C 840 710, 930 610, 1060 610"
+        stroke="#35D0BA"
+        stroke-width="1"
+        stroke-opacity="0.6"
+      />
+
+      <!-- Source nodes (Bronze / Raw) -->
+      <g transform="translate(700, 126)">
+        <rect width="112" height="48" rx="8" stroke="#35D0BA" stroke-width="1" stroke-opacity="0.75" />
+        <line x1="14" y1="18" x2="54" y2="18" stroke="#35D0BA" stroke-width="1.5" />
+        <line x1="14" y1="30" x2="88" y2="30" stroke="#8A9BB0" stroke-width="1" stroke-opacity="0.6" />
+        <circle cx="96" cy="18" r="3" fill="#E9B45B" />
+      </g>
+
+      <g transform="translate(660, 306)">
+        <rect width="112" height="48" rx="8" stroke="#8A9BB0" stroke-width="1" stroke-opacity="0.65" />
+        <line x1="14" y1="18" x2="62" y2="18" stroke="#8A9BB0" stroke-width="1.5" />
+        <line x1="14" y1="30" x2="90" y2="30" stroke="#8A9BB0" stroke-width="1" stroke-opacity="0.5" />
+        <circle cx="96" cy="18" r="3" fill="#35D0BA" />
+      </g>
+
+      <g transform="translate(680, 496)">
+        <rect width="112" height="48" rx="8" stroke="#8A9BB0" stroke-width="1" stroke-opacity="0.55" />
+        <line x1="14" y1="18" x2="48" y2="18" stroke="#8A9BB0" stroke-width="1.5" />
+        <line x1="14" y1="30" x2="84" y2="30" stroke="#8A9BB0" stroke-width="1" stroke-opacity="0.5" />
+        <circle cx="96" cy="18" r="3" fill="#35D0BA" />
+      </g>
+
+      <!-- Transform / Lakehouse node (Silver) -->
+      <g transform="translate(984, 246)">
+        <rect width="128" height="68" rx="10" stroke="#35D0BA" stroke-width="1.25" />
+        <line x1="16" y1="22" x2="72" y2="22" stroke="#35D0BA" stroke-width="1.5" />
+        <line x1="16" y1="36" x2="104" y2="36" stroke="#8A9BB0" stroke-width="1" stroke-opacity="0.7" />
+        <line x1="16" y1="48" x2="86" y2="48" stroke="#8A9BB0" stroke-width="1" stroke-opacity="0.5" />
+        <circle cx="110" cy="22" r="3.5" fill="#35D0BA" />
+      </g>
+
+      <!-- Warehouse / Star Schema node (Gold) -->
+      <g transform="translate(1004, 576)">
+        <rect width="128" height="68" rx="10" stroke="#E9B45B" stroke-width="1.15" stroke-opacity="0.8" />
+        <line x1="16" y1="22" x2="64" y2="22" stroke="#E9B45B" stroke-width="1.5" />
+        <line x1="16" y1="36" x2="104" y2="36" stroke="#8A9BB0" stroke-width="1" stroke-opacity="0.7" />
+        <line x1="16" y1="48" x2="92" y2="48" stroke="#8A9BB0" stroke-width="1" stroke-opacity="0.5" />
+        <circle cx="110" cy="22" r="3.5" fill="#E9B45B" />
+      </g>
+
+      <!-- Serving / BI output node -->
+      <g transform="translate(1284, 376)">
+        <rect width="116" height="68" rx="10" stroke="#35D0BA" stroke-width="1.25" />
+        <rect x="16" y="40" width="10" height="14" rx="2" stroke="#35D0BA" stroke-width="1" />
+        <rect x="32" y="30" width="10" height="24" rx="2" stroke="#35D0BA" stroke-width="1" />
+        <rect x="48" y="22" width="10" height="32" rx="2" stroke="#E9B45B" stroke-width="1" />
+        <circle cx="96" cy="22" r="3.5" fill="#35D0BA" />
+      </g>
+
+      <!-- Pipeline junction dots -->
+      <circle cx="1040" cy="280" r="4" fill="#35D0BA" />
+      <circle cx="1060" cy="610" r="4" fill="#E9B45B" />
+      <circle cx="1340" cy="410" r="4" fill="#35D0BA" />
+    </g>
+  </g>
+</svg>
